@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Algo>
-    <description courant="LIRE celsius" texte=""/>
+    <description courant="DEBUT_SI" texte=""/>
     <extension extnom="inactif"/>
     <fonction fctcode="" fctetat="inactif"/>
     <F2 F2defaut="" F2etat="inactif" F2lignes="" F2para=""/>
@@ -21,6 +21,25 @@
             <item algoitem="FIN_TANT_QUE" code="17#fintantque"/>
         </item>
         <item algoitem="fahrenheit PREND_LA_VALEUR (celsius * 9 / 5) + 32" code="5#fahrenheit#(celsius * 9 / 5) + 32#pasliste"/>
+        <item algoitem="SI ((celsius &lt;=0)) ALORS" code="6#(celsius &lt;=0)">
+            <item algoitem="DEBUT_SI" code="7#debutsi"/>
+            <item algoitem="AFFICHER &quot;Etat de l'eau : solide &quot;" code="4#Etat de l'eau : solide #1"/>
+            <item algoitem="FIN_SI" code="8#finsi"/>
+            <item algoitem="SINON" code="9#sinon">
+                <item algoitem="DEBUT_SINON" code="10#debutsinon"/>
+                <item algoitem="SI ((celsius >=100)) ALORS" code="6#(celsius >=100)">
+                    <item algoitem="DEBUT_SI" code="7#debutsi"/>
+                    <item algoitem="AFFICHER &quot;Etat de l'eau : gazeux &quot;" code="4#Etat de l'eau : gazeux #1"/>
+                    <item algoitem="FIN_SI" code="8#finsi"/>
+                    <item algoitem="SINON" code="9#sinon">
+                        <item algoitem="DEBUT_SINON" code="10#debutsinon"/>
+                        <item algoitem="AFFICHER &quot;Etat de l'eau : liquide&quot;" code="4#Etat de l'eau : liquide#0"/>
+                        <item algoitem="FIN_SINON" code="11#finsinon"/>
+                    </item>
+                </item>
+                <item algoitem="FIN_SINON" code="11#finsinon"/>
+            </item>
+        </item>
         <item algoitem="AFFICHER &quot;Temperature en Fahrenheit : &quot;" code="4#Temperature en Fahrenheit : #0"/>
         <item algoitem="AFFICHER fahrenheit" code="3#fahrenheit#0#pasliste"/>
     </item>
