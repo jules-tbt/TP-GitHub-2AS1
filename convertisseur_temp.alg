@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <Algo>
-    <description courant="AFFICHER fahrenheit" texte=""/>
+    <description courant="LIRE celsius" texte=""/>
     <extension extnom="inactif"/>
     <fonction fctcode="" fctetat="inactif"/>
     <F2 F2defaut="" F2etat="inactif" F2lignes="" F2para=""/>
@@ -14,6 +14,12 @@
     <item algoitem="DEBUT_ALGORITHME" code="101#debutalgo">
         <item algoitem="AFFICHER &quot;Temperature en Celsius : &quot;" code="4#Temperature en Celsius : #0"/>
         <item algoitem="LIRE celsius" code="2#celsius#pasliste"/>
+        <item algoitem="TANT_QUE ((celsius &lt; -273.15)) FAIRE" code="15#(celsius &lt; -273.15)">
+            <item algoitem="DEBUT_TANT_QUE" code="16#debuttantque"/>
+            <item algoitem="AFFICHER &quot;Erreur veuillez donner une nouvelle valeur&quot;" code="4#Erreur veuillez donner une nouvelle valeur#0"/>
+            <item algoitem="LIRE celsius" code="2#celsius#pasliste"/>
+            <item algoitem="FIN_TANT_QUE" code="17#fintantque"/>
+        </item>
         <item algoitem="fahrenheit PREND_LA_VALEUR (celsius * 9 / 5) + 32" code="5#fahrenheit#(celsius * 9 / 5) + 32#pasliste"/>
         <item algoitem="AFFICHER &quot;Temperature en Fahrenheit : &quot;" code="4#Temperature en Fahrenheit : #0"/>
         <item algoitem="AFFICHER fahrenheit" code="3#fahrenheit#0#pasliste"/>
